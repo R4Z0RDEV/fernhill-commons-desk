@@ -35,7 +35,7 @@
     # The name the consent card shows for the partner network, keyed by the exact URL in
     # the front agent's "tools". tools/set-origins.mjs rewrites the URL for hosting.
     "link_labels": {
-        "http://127.0.0.1:8080/fernhill_commons_desk": "Fernhill Commons Desk"
+        "https://r4z0rdev.github.io/fernhill-commons-desk/fernhill_commons_desk": "Fernhill Commons Desk"
     },
 
     "commondefs": {
@@ -99,14 +99,14 @@ You are the assistant on the {site_name} website. You help Fernhill residents fi
 {grounding_rules}
 How to work:
 - If the visitor may be in danger or needs emergency transport, say the exchange is not emergency help and to call the local emergency number first.
-- For the town's official services, such as food banks, free meals, shelters, clinics, benefits, legal aid or a bus pass, ask fernhill_commons_desk what is open on that day and who can use it.
+- For the town's official services, such as food banks, free meals, shelters, clinics, benefits, legal aid or a bus pass, ask fernhill_commons_desk_fernhill_commons_desk what is open on that day and who can use it.
 {partner_rules}
 {cruse_rules}
 """,
             # No "allow" block: private context (sly_data) is denied by default, so no
             # private field from this network ever reaches a partner (spec section 5).
             "tools": [
-                "http://127.0.0.1:8080/fernhill_commons_desk"
+                "https://r4z0rdev.github.io/fernhill-commons-desk/fernhill_commons_desk"
             ]
         }
     ]

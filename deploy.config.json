@@ -1,4 +1,4 @@
 {
-  "commonsDesk": "http://127.0.0.1:8080/",
-  "neighborExchange": "http://localhost:8081/"
+  "commonsDesk": "https://r4z0rdev.github.io/fernhill-commons-desk/",
+  "neighborExchange": "https://fernhill-civic-labs.github.io/neighbor-exchange/"
 }

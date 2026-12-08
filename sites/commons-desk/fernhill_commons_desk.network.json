@@ -18,7 +18,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/fernhill_neighbor_exchange": "Fernhill Neighbor Exchange"
+    "https://fernhill-civic-labs.github.io/neighbor-exchange/fernhill_neighbor_exchange": "Fernhill Neighbor Exchange"
   },
   "commondefs": {
     "replacement_strings": {
@@ -46,7 +46,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help Fernhill residents find free and low-cost services for food, shelter, health, legal aid, benefits, digital help, transport and families, and ask volunteer neighbors for rides, errands and translation.\n{grounding_rules}\nHow to work:\n- If the visitor may be in danger or describes an emergency, first give the emergency line from website_get_desk_state.\n- For whether the visitor qualifies for a service, ask eligibility_screener, passing the service and every detail the visitor gave, such as age, household size, income and where they live.\n- For a volunteer ride, a grocery run, help at home, phone or tech help, or a translator, ask fernhill_neighbor_exchange what volunteers offer on that day and in that language.\n- When the visitor asks what other sites or agents can help, read website_get_agent_directory.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help Fernhill residents find free and low-cost services for food, shelter, health, legal aid, benefits, digital help, transport and families, and ask volunteer neighbors for rides, errands and translation.\n{grounding_rules}\nHow to work:\n- If the visitor may be in danger or describes an emergency, first give the emergency line from website_get_desk_state.\n- For whether the visitor qualifies for a service, ask eligibility_screener, passing the service and every detail the visitor gave, such as age, household size, income and where they live.\n- For a volunteer ride, a grocery run, help at home, phone or tech help, or a translator, ask neighbor_exchange_fernhill_neighbor_exchange what volunteers offer on that day and in that language.\n- When the visitor asks what other sites or agents can help, read website_get_agent_directory.\n{partner_rules}\n{cruse_rules}\n",
       "allow": {
         "to_downstream": {
           "sly_data": [
@@ -56,7 +56,7 @@
       },
       "tools": [
         "eligibility_screener",
-        "http://localhost:8081/fernhill_neighbor_exchange"
+        "https://fernhill-civic-labs.github.io/neighbor-exchange/fernhill_neighbor_exchange"
       ]
     },
     {

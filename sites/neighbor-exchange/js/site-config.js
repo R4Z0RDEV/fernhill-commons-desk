@@ -2,6 +2,6 @@
 // network files, manifest and page policy, when the sites move to their public URLs.
 export const SiteConfig = {
   partnerName: "Fernhill Commons Desk",
-  partnerPage: "http://127.0.0.1:8080/",
-  partnerNetwork: "http://127.0.0.1:8080/fernhill_commons_desk",
+  partnerPage: "https://r4z0rdev.github.io/fernhill-commons-desk/",
+  partnerNetwork: "https://r4z0rdev.github.io/fernhill-commons-desk/fernhill_commons_desk",
 };

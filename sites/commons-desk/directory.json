@@ -6,8 +6,8 @@
   "sites": [
     {
       "name": "Fernhill Neighbor Exchange",
-      "page": "http://localhost:8081/",
-      "network_url": "http://localhost:8081/fernhill_neighbor_exchange",
+      "page": "https://fernhill-civic-labs.github.io/neighbor-exchange/",
+      "network_url": "https://fernhill-civic-labs.github.io/neighbor-exchange/fernhill_neighbor_exchange",
       "offers": "Volunteer neighbors in Fernhill: rides to appointments, grocery runs, phone and tech help at home, translation and help filling in forms. Demo data.",
       "callable_from_here": true
     },

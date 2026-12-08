@@ -23,14 +23,14 @@
     }
   ],
   "llm_router": {
-    "base_url": "http://127.0.0.1:8080/rule-router/v1",
+    "base_url": "https://r4z0rdev.github.io/fernhill-commons-desk/rule-router/v1",
     "publisher_funded": true,
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1",
     "note": "The default router is this site's rule-based router (sw.js + rule-model.js), served inside the visitor's browser by a service worker: no AI, no key, nothing sent. With a key, the runtime moves to byok_router or the router the visitor picks."
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://fernhill-civic-labs.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
