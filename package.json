@@ -1,0 +1,21 @@
+{
+  "name": "fernhill-commons-agentic-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two open agentic websites (Fernhill Commons Desk and Fernhill Neighbor Exchange) conforming to the Worldwide Agentic Web MVP spec, Profile 0.3.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build-all.mjs",
+    "check": "node tools/build-all.mjs --check",
+    "serve": "node tools/serve-local.mjs",
+    "test": "node --test \"sites/commons-desk/tests/*.test.mjs\" && node --test \"sites/neighbor-exchange/tests/*.test.mjs\" && node --test \"tools/*.test.mjs\"",
+    "test:e2e": "node tools/e2e/interop.mjs",
+    "set-origins": "node tools/set-origins.mjs",
+    "conformance": "node tools/conformance-check.mjs",
+    "origins:local": "node tools/set-origins.mjs --commons-desk http://127.0.0.1:8080/ --neighbor-exchange http://localhost:8081/"
+  }
+}

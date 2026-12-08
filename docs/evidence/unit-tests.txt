@@ -1,0 +1,137 @@
+✔ network is valid, two agents, keeps its grounding and partner rules (3.762333ms)
+✔ agentTools are exactly the page's local-only actions (1.21675ms)
+✔ no agent tool is a write: every change is confirmed first (0.243208ms)
+✔ every read leaves the page and the records as they were (43.046209ms)
+✔ the schema refuses unknown ids and extra fields before anything runs (2.265167ms)
+✔ front agent reads page state through a website tool, within the call budget (3.177375ms)
+ℹ Each model call sends 6707 characters of system prompt and 6653 of tool definitions.
+✔ front agent delegates to the internal agent, which calls a grounded action (2.141834ms)
+✔ irreversible action needs confirmation and a decline changes nothing (0.96075ms)
+✔ each irreversible action has its own dialog words (0.305792ms)
+✔ the page has no template text left (0.398292ms)
+✔ the dialog shows the destination and the real arguments (0.654167ms)
+✔ only the dialog's confirm button confirms (0.449333ms)
+✔ a call the site would refuse opens no dialog (2.003166ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.352917ms)
+✔ a chat form that bundles the irreversible action runs nothing (0.417708ms)
+✔ other chat forms with several actions get the runtime's dialog (0.057792ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.142333ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.050708ms)
+✔ model-visible state never holds the visitor's private details (1.345792ms)
+✔ a refused form field clears as soon as the visitor corrects it (0.143917ms)
+✔ an approved irreversible call stores the same record as the page's form (1.476416ms)
+✔ I4: after consent, the exact named network is fetched from the second origin and run here (30.151625ms)
+✔ I5: the key goes only to the router; the partner's manifest cannot change the router or the model (2.642916ms)
+✔ R35: the key never appears in the trace (what the activity log reads) (1.708708ms)
+✔ I6: private context reaching the partner is exactly the field the network allows (1.490917ms)
+✔ I6: with no allow rule, no private context reaches the partner (2.477333ms)
+✔ I7 / consent: a declined card sends nothing at all to the partner (1.74175ms)
+✔ I7: an over-budget request is stopped before the card (one call per partner per message) (1.25ms)
+✔ I7: a denied origin is refused by the closed peer policy, and nothing is fetched (0.960375ms)
+✔ I7: a composition cycle is stopped (0.661833ms)
+✔ I7 / R20: a network name the partner does not publish fails; no other network is run (0.69275ms)
+✔ I7 / R11: an invalid partner network is rejected before any model call (1.010958ms)
+✔ R11: the runtime's validator rejects malformed networks before any model call (0.608917ms)
+✔ R11: the reference validator alone accepts a duplicated agent name; the runtime guard refuses it at load (1.152584ms)
+✔ R11 / I7: a partner with duplicate agents is refused at load, before any model call (1.115042ms)
+✔ R11: a manifest whose front_man is not the network's front agent is refused (1.377667ms)
+✔ R42: a definition on another origin is refused before it is fetched (0.706666ms)
+✔ R42: every agent-artifact fetch refuses redirects, whatever the definition's name (./agents.json) (1.221ms)
+✔ R42: every agent-artifact fetch refuses redirects, whatever the definition's name (./agents.json?v=1) (1.168959ms)
+✔ R42: every agent-artifact fetch refuses redirects, whatever the definition's name (agents.json?v=2#top) (1.188375ms)
+✔ R42: every agent-artifact fetch refuses redirects, whatever the definition's name (//peer.example/agents.json?v=1) (1.564458ms)
+✔ R37: a router that needs a key, with none set, stops before any request with a setup error (0.181125ms)
+✔ I2 / R33-R34: no key runs on the published default router; a key moves to the BYOK router (0.343334ms)
+✔ a ride with a Vietnamese speaker: the desk's services, then the exchange's volunteers after consent (92.710625ms)
+✔ I'm 70 and need food: the screener asks only for what is missing (15.361541ms)
+✔ a callback request: asks the visitor to confirm, then records it with a reference (4.478166ms)
+✔ a declined callback is reported as not sent (2.760292ms)
+✔ missing callback details are asked for, never invented (2.362458ms)
+✔ what the desk cannot do is said plainly (1.889083ms)
+✔ a declined consent card: the partner is not contacted and the answer says so (4.27725ms)
+✔ the partner request carries no name or phone number (4.045667ms)
+✔ an emergency gets the emergency line first (2.103167ms)
+✔ the discovery index answers 'who else can help' (2.033125ms)
+✔ calendar: today, tomorrow and weekdays resolve to the next such date (9.870833ms)
+✔ finder: food in Vietnamese on Tuesday puts the open, Vietnamese-speaking food bank first (17.091875ms)
+✔ finder: a closed day gives the next opening (4.303959ms)
+✔ finder: an emergency answer comes first, and volunteer help points to the exchange (0.905792ms)
+✔ finder: an age hint ranks down services whose age rule fails (0.445042ms)
+✔ finder: nothing matches gives the list of kinds, not a guess (0.178959ms)
+✔ eligibility: the income limit at its boundary, by household size (1.821792ms)
+✔ eligibility: missing answers become questions, never guesses (0.067125ms)
+✔ eligibility: any-of rules (bus pass) and age ranges (youth center) (0.13325ms)
+✔ callback: each rule refuses with its own reason and records nothing (3.259167ms)
+✔ conformance checker: catches what the spec rules out (1.185541ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.248208
+✔ network is valid, keeps its grounding and partner rules, allows no private field out (3.75525ms)
+✔ agentTools are exactly the page's local-only actions (1.166542ms)
+✔ no agent tool is a write: every change is confirmed first (0.201ms)
+✔ every read leaves the page and the records as they were (12.38625ms)
+✔ the schema refuses unknown ids and extra fields before anything runs (1.943334ms)
+✔ front agent reads page state through a website tool, within the call budget (5.025125ms)
+ℹ Each model call sends 6393 characters of system prompt and 3929 of tool definitions.
+✔ the front agent is offered the Commons Desk's network, named for the card (1.230125ms)
+✔ a volunteer with no slots left is refused by the dialog and the operation alike (0.359209ms)
+✔ irreversible action needs confirmation and a decline changes nothing (1.081ms)
+✔ each irreversible action has its own dialog words (0.319833ms)
+✔ the page has no template text left (0.396291ms)
+✔ the dialog shows the destination and the real arguments (0.580625ms)
+✔ only the dialog's confirm button confirms (0.619417ms)
+✔ a call the site would refuse opens no dialog (2.934084ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.332333ms)
+✔ a chat form that bundles the irreversible action runs nothing (0.336583ms)
+✔ other chat forms with several actions get the runtime's dialog (0.061041ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.156333ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.051166ms)
+✔ model-visible state never holds a requester's details (1.194542ms)
+✔ a refused form field clears as soon as the visitor corrects it (0.177875ms)
+✔ an approved irreversible call stores the same record as the page's form (2.121709ms)
+✔ B → A: consent first, the exact network runs here on the caller's router, and no private field crosses (29.39225ms)
+✔ a wheelchair ride to a clinic: Rosa's van first, and the desk's clinic hours after consent (95.759667ms)
+✔ a match request: confirmed by the visitor, recorded with a reference (7.453875ms)
+✔ free food is the desk's job: asked after consent, with its link (9.915375ms)
+✔ what the exchange cannot do is said plainly (1.868ms)
+✔ a declined card: the desk is not contacted, and the answer says so (1.994625ms)
+✔ finder: a wheelchair user's ride on Tuesday puts Rosa's accessible van first (19.994875ms)
+✔ finder: the desk's field-only request keeps an accessibility need, so the accessible van ranks first (2.039417ms)
+✔ finder: a Vietnamese-speaking driver on Monday is Minh (0.591833ms)
+✔ finder: 'I speak Vietnamese' with a ride request finds drivers, not interpreters (0.359959ms)
+✔ finder: a language with no other need means an interpreter (1.315834ms)
+✔ finder: slots used on the page rank a full offer down (0.166875ms)
+✔ finder: emergencies get a safety answer; unknown needs list the kinds (0.382875ms)
+✔ match: each rule refuses with its own reason and records nothing (3.321833ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.156834
+✔ both sites publish the same rule model (1.977125ms)
+✔ intents match whole words only (11.230042ms)
+✔ the partner request loses names, phone numbers, emails and codes, but keeps dates and ages (0.408166ms)
+✔ details are read only when stated (0.659958ms)
+✔ no eligibility answer is ever read from free text (by design) (0.087792ms)
+✔ the screener never claims eligibility from a chat message: it asks (0.279333ms)
+✔ partner requests are built from recognized fields only, never free text (23.350875ms)
+✔ an unknown network gets an honest answer, not a guess (0.135917ms)
+✔ the stream is valid OpenAI-style server-sent events (0.213958ms)
+✔ set-origins: production addresses build cleanly, and the local ones restore every file (1183.450833ms)
+✔ every registered test points at a real function (6.524166ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1268.904084

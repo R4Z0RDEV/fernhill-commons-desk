@@ -1,0 +1,73 @@
+# Deploy one Fernhill site to GitHub Pages, after the conformance gates pass.
+#
+# Which site: the repository variable FERNHILL_SITE, "commons-desk" (default) or
+# "neighbor-exchange". The two sites must be on different origins, so deploy them from two
+# repositories under two different GitHub owners (for example your account and a free
+# organization), each with its own FERNHILL_SITE. See SUBMISSION.md.
+#
+# Before the first deploy, point the sites at their public URLs once, locally:
+#   node tools/set-origins.mjs --commons-desk <URL A> --neighbor-exchange <URL B>
+# and commit the result. This workflow refuses to publish loopback URLs.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SITE: ${{ vars.FERNHILL_SITE || 'commons-desk' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refuse local-only URLs
+        run: |
+          if grep -q -E 'localhost|127\.0\.0\.1' "sites/$SITE/agent-manifest.json"; then
+            echo "sites/$SITE/agent-manifest.json still names a loopback address. Run tools/set-origins.mjs with the public URLs and commit." >&2
+            exit 1
+          fi
+
+      - name: Build check (reference validator, no warnings, runtime unchanged)
+        run: node tools/build-all.mjs --check
+
+      - name: Conformance check
+        run: node tools/conformance-check.mjs
+
+      - name: Tests
+        run: npm test
+
+      - name: Assemble the site (without its tests)
+        run: |
+          mkdir -p _site
+          cp -R "sites/$SITE/." _site/
+          rm -rf _site/tests
+          touch _site/.nojekyll
+          test -f _site/.well-known/nsdeploy.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

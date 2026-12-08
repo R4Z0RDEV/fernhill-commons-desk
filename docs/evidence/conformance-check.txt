@@ -1,0 +1,12 @@
+
+> fernhill-commons-agentic-web@1.0.0 conformance
+> node tools/conformance-check.mjs
+
+
+LOCAL /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk
+  ok   network fernhill_commons_desk: 2 agent(s), front agent commons_desk_assistant
+  => conforms to every check above
+
+LOCAL /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange
+  ok   network fernhill_neighbor_exchange: 1 agent(s), front agent neighbor_exchange_assistant
+  => conforms to every check above

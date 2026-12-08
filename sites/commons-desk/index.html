@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src http://localhost:8081; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>Fernhill Commons Desk: find help in plain words</title>
+  <meta name="description" content="An open agentic website: find Fernhill's free services, check eligibility, and let the desk's agents ask volunteer neighbors for help, all in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest (open agentic web)">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="demo-banner" role="note"><strong>Demo:</strong> Fernhill is a fictional town. Every service, address, phone number and rule on this site is invented.</p>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1f5f4a"/><path d="M9 21c3-7 11-7 14 0M16 9v12" stroke="#fbfaf6" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span>Fernhill <b>Commons Desk</b></span>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#find-help">Find help</a></li>
+          <li><a href="#services">All services</a></li>
+          <li><a href="#eligibility">Eligibility</a></li>
+          <li><a href="#callback">Callback</a></li>
+          <li><a href="#assistant">Assistant</a></li>
+          <li><a href="#agent-network">For agents</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Help in Fernhill, in plain words.</h1>
+          <p class="lede">Food, shelter, a doctor, legal aid, benefits, a bus pass, a hand with your phone. Say what you need and we will show what is open, where, in which languages and who can use it.</p>
+          <p class="lede-small">Today is <span id="today-label">…</span>. Town Hall desk: 1 Commons Square, Mon–Fri 08:30–17:00, 555-0100.</p>
+        </div>
+        <aside class="emergency" aria-labelledby="emergency-heading">
+          <h2 id="emergency-heading">In an emergency</h2>
+          <p id="desk-emergency">If someone is in danger, call your local emergency number now.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="find-help" class="wrap panel" aria-labelledby="find-help-heading">
+      <h2 id="find-help-heading">Find help</h2>
+      <p>Works without AI: plain rules match your words to services. The assistant below uses the same rules.</p>
+      <form id="finder-form" class="finder" novalidate>
+        <label for="finder-query">What do you need?</label>
+        <textarea id="finder-query" rows="2" maxlength="300" placeholder="For example: I need food and a doctor on Tuesday, I speak Vietnamese" required></textarea>
+        <div class="row">
+          <div>
+            <label for="finder-category">Kind of help</label>
+            <select id="finder-category"></select>
+          </div>
+          <div>
+            <label for="finder-day">Day</label>
+            <select id="finder-day"></select>
+          </div>
+          <div>
+            <label for="finder-language">Language</label>
+            <select id="finder-language"></select>
+          </div>
+        </div>
+        <button type="submit" class="primary">Find help</button>
+      </form>
+      <p id="finder-safety" class="safety" role="alert" hidden></p>
+      <p id="finder-summary" class="summary" aria-live="polite"></p>
+      <p id="finder-also" class="also" hidden></p>
+      <ol id="finder-results" class="results"></ol>
+    </section>
+
+    <section id="assistant" class="assistant wrap panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Commons Desk assistant</h2>
+      <p>A small agent network runs right here in your browser: a front desk agent and an eligibility screener. With your OK on a card, it can also load the Fernhill Neighbor Exchange's agents from their own site, to find a volunteer driver, a grocery run or a translator.</p>
+      <p class="assistant-note">With no key, the assistant runs on this site's rule-based router inside your browser (no AI), and your messages are not sent to any server. If you let it ask Fernhill Neighbor Exchange, your browser loads that site's public agent files, and its agents and shared reads run here too, getting only the request shown on the card. If you add a key in the settings below, your messages and the page data the assistant reads go to the AI provider you choose. Your key stays in this browser and goes only to that provider, never to a partner site. You confirm a callback request before it is sent.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <details id="private-details" class="private-details">
+        <summary>My details (private: stay in this browser tab)</summary>
+        <form id="pc-form">
+          <p>These fill in the callback form for you. They travel with your messages as <em>private context</em>, which is kept out of the AI's prompt. The desk's network allows exactly one field, your neighborhood, to reach a partner site, so a volunteer can be local. Your name and phone never leave this site. The activity log below shows what was shared.</p>
+          <div class="row">
+            <div>
+              <label for="pc-neighborhood">Neighborhood</label>
+              <select id="pc-neighborhood"></select>
+            </div>
+            <div>
+              <label for="pc-first-name">First name</label>
+              <input id="pc-first-name" autocomplete="given-name" maxlength="40">
+            </div>
+            <div>
+              <label for="pc-phone">Phone</label>
+              <input id="pc-phone" type="tel" autocomplete="tel" maxlength="25">
+            </div>
+          </div>
+          <button type="submit">Save in this tab</button>
+          <button type="button" id="pc-clear" class="quiet">Clear</button>
+          <p id="pc-status" role="status"></p>
+        </form>
+      </details>
+      <section id="ledger" class="ledger" aria-labelledby="ledger-heading">
+        <h3 id="ledger-heading">Activity log: what the agents did</h3>
+        <p id="ledger-meters" class="meters">This message: no activity yet.</p>
+        <p id="ledger-empty" class="muted">Each model call, tool, consent decision, partner network and private-context field that crosses to a partner shows up here. Keys and personal values never do.</p>
+        <ol id="ledger-list" class="ledger-list" aria-live="polite"></ol>
+      </section>
+    </section>
+
+    <section id="services" class="wrap panel" aria-labelledby="services-heading">
+      <h2 id="services-heading">All services</h2>
+      <div id="service-list" class="service-grid"></div>
+    </section>
+
+    <section id="eligibility" class="wrap panel" aria-labelledby="eligibility-heading">
+      <h2 id="eligibility-heading">Check eligibility</h2>
+      <p>Answer only what you want to. This is a screening from each service's published rules; only the service can confirm.</p>
+      <form id="elig-form" class="stack">
+        <label for="elig-service">Service</label>
+        <select id="elig-service"></select>
+        <div class="row">
+          <div><label for="elig-age">Age</label><input id="elig-age" type="number" min="0" max="120" inputmode="numeric"></div>
+          <div><label for="elig-household">People in household</label><input id="elig-household" type="number" min="1" max="20" inputmode="numeric"></div>
+          <div><label for="elig-income">Household monthly income ($)</label><input id="elig-income" type="number" min="0" inputmode="numeric"></div>
+        </div>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="row">
+            <div><label for="elig-resident">Live in Fernhill?</label><select id="elig-resident"></select></div>
+            <div><label for="elig-renter">Rent your home?</label><select id="elig-renter"></select></div>
+            <div><label for="elig-uninsured">No health insurance for this?</label><select id="elig-uninsured"></select></div>
+            <div><label for="elig-child">Care for a child under 3?</label><select id="elig-child"></select></div>
+            <div><label for="elig-disability">Have a disability?</label><select id="elig-disability"></select></div>
+            <div><label for="elig-benefits">Enrolled in a public benefit?</label><select id="elig-benefits"></select></div>
+          </div>
+        </fieldset>
+        <button type="submit" class="primary">Check</button>
+      </form>
+      <p id="elig-result" class="summary" aria-live="polite"></p>
+    </section>
+
+    <section id="callback" class="wrap panel" aria-labelledby="callback-heading">
+      <h2 id="callback-heading">Request a callback</h2>
+      <p>Ask a service to phone you. <strong>Demo:</strong> requests are kept in this browser tab only and nobody will call.</p>
+      <form id="cb-form" class="stack">
+        <label for="cb-service">Service</label>
+        <select id="cb-service"></select>
+        <div class="row">
+          <div><label for="cb-first-name">First name</label><input id="cb-first-name" autocomplete="given-name" maxlength="40" required></div>
+          <div><label for="cb-phone">Phone</label><input id="cb-phone" type="tel" autocomplete="tel" maxlength="25" required></div>
+          <div><label for="cb-time">Best time</label><select id="cb-time"></select></div>
+        </div>
+        <label for="cb-note">Note (optional)</label>
+        <input id="cb-note" maxlength="200">
+        <p id="cb-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">Send the request</button>
+      </form>
+      <h3>Your requests in this tab</h3>
+      <p id="cb-empty" class="muted">None yet.</p>
+      <ul id="cb-list" class="receipts" tabindex="-1"></ul>
+    </section>
+
+    <section id="agent-network" class="wrap panel" aria-labelledby="agent-network-heading">
+      <h2 id="agent-network-heading">For agents and developers</h2>
+      <p>This is an <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic website</a> built to the Worldwide Agentic Web MVP spec (Profile 0.3). Its agents are public data, not code: any conforming browser runtime can load them from the files below, and any agent site can call this network, after its visitor agrees.</p>
+      <dl class="facts">
+        <dt>Network URL</dt><dd><code id="network-url">fernhill_commons_desk</code></dd>
+        <dt>Manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
+        <dt>Network definition</dt><dd><a href="fernhill_commons_desk.network.json">fernhill_commons_desk.network.json</a> (resolved from <a href="fernhill_commons_desk.hocon">fernhill_commons_desk.hocon</a>)</dd>
+        <dt>Peer links</dt><dd><a href="links.json">links.json</a></dd>
+        <dt>Discovery</dt><dd><a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>, <a href=".well-known/nsdeploy-agent.json">.well-known/nsdeploy-agent.json</a>, <a href="agent-mcp.json">agent-mcp.json</a></dd>
+        <dt>Shared with other sites</dt><dd>Read-only <code>find_help</code> and <code>check_eligibility</code>, through <a href="bridge/action-bridge.html">bridge/action-bridge.html</a></dd>
+      </dl>
+      <h3>Agent directory</h3>
+      <p>Our published discovery index, <a href="directory.json">directory.json</a>: other open agentic websites that help residents.</p>
+      <p id="directory-status" class="muted" role="status">Loading…</p>
+      <ul id="directory-list" class="directory"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Fernhill Commons is open source (MIT). The browser runtime is the agentic-web reference runtime (Apache-2.0). No trackers, no third-party scripts, no server.</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This page needs JavaScript to search services. The agent files above are plain JSON and readable without it.</p></noscript>
+</body>
+</html>

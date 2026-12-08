@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fernhill_commons_desk",
+      "front_man": "commons_desk_assistant",
+      "aliases": [
+        "fernhill_commons_desk",
+        "commons_desk_assistant"
+      ],
+      "url": "fernhill_commons_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

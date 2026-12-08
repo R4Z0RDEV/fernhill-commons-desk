@@ -1,0 +1,88 @@
+{
+  "brand": "Fernhill Commons Desk Assistant",
+  "networks": [
+    {
+      "name": "fernhill_commons_desk",
+      "front_man": "commons_desk_assistant",
+      "hocon": "./fernhill_commons_desk.network.json",
+      "description": "Find Fernhill's free and low-cost services, check eligibility, ask volunteer neighbors for help and request a callback. Demo data for a fictional town.",
+      "tags": [
+        "agentified-website",
+        "civic",
+        "social-good",
+        "service-discovery"
+      ],
+      "sample_queries": [
+        "I'm 70 and I need food this week. Where can I go, and do I qualify?",
+        "Is there a free clinic open on Wednesday where staff speak Arabic?",
+        "My landlord gave me an eviction notice. Who can help, and when?",
+        "I need a ride to the Eastside Free Clinic on Monday with a driver who speaks Vietnamese.",
+        "Please ask Benefits Enrollment Help to call me back tomorrow morning. I'm Lan, 555-0199.",
+        "Can you fill in and submit my food assistance application for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://127.0.0.1:8080/rule-router/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "The default router is this site's rule-based router (sw.js + rule-model.js), served inside the visitor's browser by a service worker: no AI, no key, nothing sent. With a key, the runtime moves to byok_router or the router the visitor picks."
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fernhill_commons_desk",
+    "front_man": "commons_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5f4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fernhill_commons_desk",
+        "front_man": "commons_desk_assistant",
+        "aliases": [
+          "fernhill_commons_desk",
+          "commons_desk_assistant"
+        ],
+        "url": "fernhill_commons_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_help",
+      "check_eligibility",
+      "get_desk_state",
+      "get_agent_directory",
+      "request_callback"
+    ]
+  }
+}

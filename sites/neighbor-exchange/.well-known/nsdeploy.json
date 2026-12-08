@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fernhill_neighbor_exchange",
+      "front_man": "neighbor_exchange_assistant",
+      "aliases": [
+        "fernhill_neighbor_exchange",
+        "neighbor_exchange_assistant"
+      ],
+      "url": "fernhill_neighbor_exchange"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,47 @@
+
+> fernhill-commons-agentic-web@1.0.0 check
+> node tools/build-all.mjs --check
+
+
+=== Fernhill Commons Desk (commonsDesk) ===
+Network: fernhill_commons_desk
+Front agent: commons_desk_assistant
+Agents: 2
+  - commons_desk_assistant: 4658 instruction chars (+1612 CRUSE context added by the runtime); tools: [eligibility_screener, http://localhost:8081/fernhill_neighbor_exchange]
+  - eligibility_screener: 2275 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_find_help, website_check_eligibility, website_get_desk_state, website_get_agent_directory, website_request_callback
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: fernhill_neighbor_exchange -> http://localhost:8081/fernhill_neighbor_exchange ("Fernhill Neighbor Exchange")
+  Before hosting: http://localhost:8081/fernhill_neighbor_exchange works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/fernhill_commons_desk.network.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/agent-mcp.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/.well-known/nsdeploy.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/.well-known/nsdeploy-agent.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/bridge/action-bridge.html
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/commons-desk/bridge/agent-manifest.json
+OK: runtime/ is byte-identical to the reference runtime.
+
+=== Fernhill Neighbor Exchange (neighborExchange) ===
+Network: fernhill_neighbor_exchange
+Front agent: neighbor_exchange_assistant
+Agents: 1
+  - neighbor_exchange_assistant: 4344 instruction chars (+1612 CRUSE context added by the runtime); tools: [http://127.0.0.1:8080/fernhill_commons_desk]
+Website tools from actions.agentTools: website_find_volunteer_help, website_get_exchange_info, website_request_match
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: fernhill_commons_desk -> http://127.0.0.1:8080/fernhill_commons_desk ("Fernhill Commons Desk")
+  Before hosting: http://127.0.0.1:8080/fernhill_commons_desk works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/fernhill_neighbor_exchange.network.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/agent-mcp.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/.well-known/nsdeploy.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/.well-known/nsdeploy-agent.json
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/bridge/action-bridge.html
+  - /Users/erickong08/money-maker/hackathons/agentic-web/sites/neighbor-exchange/bridge/agent-manifest.json
+OK: runtime/ is byte-identical to the reference runtime.
+
+OK: both sites are up to date and valid.

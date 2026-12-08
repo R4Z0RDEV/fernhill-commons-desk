@@ -1,0 +1,78 @@
+65/65 checks passed
+PASS I2 Commons Desk: network boots in the browser on the keyless default router — Assistant connected on Fernhill's rule-based router in your browser (no AI key needed; answers are worked out on your device).
+PASS I2 Commons Desk: the published default router (in-browser rule router) is active and controls the page — http://127.0.0.1:8080/rule-router/v1 publisherFunded=true sw=true
+PASS I3 Commons Desk: 5 site actions registered with the runtime — 5 website actions connected
+PASS R39 Commons Desk: runs under its CSP and Trusted Types with no violation
+PASS C3 Commons Desk: the rule-based finder answers with no AI — 3 results
+PASS A11Y Commons Desk: no horizontal scrolling at 320 CSS px (WCAG reflow)
+PASS A11Y Commons Desk: no horizontal scrolling at 390 CSS px (WCAG reflow)
+PASS R10 Commons Desk: no script errors on load
+PASS I2 Neighbor Exchange: network boots in the browser on the keyless default router — Assistant connected on Fernhill's rule-based router in your browser (no AI key needed; answers are worked out on your device).
+PASS I2 Neighbor Exchange: the published default router (in-browser rule router) is active and controls the page — http://localhost:8081/rule-router/v1 publisherFunded=true sw=true
+PASS I3 Neighbor Exchange: 3 site actions registered with the runtime — 3 website actions connected
+PASS R39 Neighbor Exchange: runs under its CSP and Trusted Types with no violation
+PASS C3 Neighbor Exchange: the rule-based finder answers with no AI — 3 results
+PASS A11Y Neighbor Exchange: no horizontal scrolling at 320 CSS px (WCAG reflow)
+PASS A11Y Neighbor Exchange: no horizontal scrolling at 390 CSS px (WCAG reflow)
+PASS R10 Neighbor Exchange: no script errors on load
+PASS I4 Commons Desk: one consent card names the partner and its origin before contact — 🔗 Contact Fernhill Neighbor Exchange on your behalf?
+localhost:8081 · est. ~172 tokens
+“Volunteer ride on Monday, Vietnamese speaker?”
+Allow
+Always allow
+Decline
+PASS R19 Nothing reached the partner before the visitor answered the card — 33 partner requests, first at +5 ms
+PASS I3 The front agent called its internal agent — fernhill_commons_desk/commons_desk_assistant, fernhill_commons_desk/eligibility_screener, fernhill_neighbor_exchange/neighbor_exchange_assistant
+PASS I3 A grounded site action (website_find_help) ran through the runtime
+PASS I4 The exact named network was fetched from the second origin and validated — {"manifest":"http://localhost:8081/agent-manifest.json","hocon":"http://localhost:8081/./fernhill_neighbor_exchange.network.json","toolBundle":null}
+PASS I4 The partner's agents ran locally in this browser — neighbor_exchange_assistant on localhost:8081
+PASS EXT The partner's shared read ran through its action bridge on its own origin — ok on localhost:8081
+PASS R24 The partner served its public artifacts and bridge, and none of its page code — /agent-manifest.json /fernhill_neighbor_exchange.network.json /links.json /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/form-actions.js /runtime/discovered-actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /js/shared-actions.js /js/calendar.js /js/exchange-data.js /js/site-config.js /js/volunteer-finder.js /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/form-actions.js /runtime/discovered-actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /js/shared-actions.js /js/calendar.js /js/exchange-data.js /js/site-config.js /js/volunteer-finder.js
+PASS I6 Only the allowed private field (neighborhood) reached the partner — sent: [neighborhood]
+PASS R32 Partner requests carried no Authorization header and no cookies
+PASS HONEST The model badge says the rule router is not an AI — ● rule-based router (no AI)
+PASS I4 The answer combines the desk's services, the screening and the partner's volunteers — Services for Mon, Dec 14, 2026:
+
+Eastside Free Clinic: open 13:00–19:00, 301 Kestrel Avenue. phone 555-0131; speaks English, Spanish, Arabic; has eligibility ru
+PASS R36 Every model call, the partner's included, went to this page's own router — 7 calls
+PASS I7 Browser: the cycle back to the calling network is stopped, and the activity log shows it — already visited in this request: http://127.0.0.1:8080/fernhill_commons_desk
+PASS R48 The activity log shows the consent, the peer hop and the private-context boundary
+PASS I7 A declined consent card: nothing at all reached the partner — 0 partner requests
+PASS I7 The declined call is reported to the calling agent, not as success — The user declined to contact localhost:8081. Proceed without it and note that to the user.
+PASS I7 The answer tells the visitor the partner was not contacted — Services for Sat, Dec 12, 2026:
+
+Fernhill Community Food Bank: open 09:00–12:00, 214 Mill Street. phone 555-0111; speaks
+PASS R48 The activity log records the decline
+PASS I7 Browser: an invalid partner network (missing agent reference) is stopped with a visible error, and the partner's agents never run — Fernhill Neighbor Exchange could not answer: Error from tool 'fernhill_neighbor_exchange': Network 'fernhill_neighbor_exchange' (localhost:8081) failed validation: Agent 'neighbor_exchange_assistant' 
+PASS R48 Browser: the activity log shows why (an invalid partner network (missing agent reference))
+PASS I7 Browser: a partner network with duplicate agents (runtime guard) is stopped with a visible error, and the partner's agents never run — Fernhill Neighbor Exchange could not answer: Error from tool 'fernhill_neighbor_exchange': Network 'fernhill_neighbor_exchange' (localhost:8081) failed validation: duplicate agent name 'neighbor_excha
+PASS R48 Browser: the activity log shows why (a partner network with duplicate agents (runtime guard))
+PASS I7 Browser: a denied origin (closed peer policy) is stopped with a visible error, and the partner's agents never run — Fernhill Neighbor Exchange could not answer: Error from tool 'fernhill_neighbor_exchange': Policy: localhost:8081 is not in fernhill_commons_desk's allowed_peers; refusing to contact it.
+PASS I7 Browser: the denied origin received no request at all — 0 requests
+PASS R14 The callback dialog shows the destination and every argument before anything runs — Send this callback request? The service will get your first name, phone number and best time to call. Demo: the request stays in this tab and nobody will call. Destination http://127.0.0.1:8080 (this 
+PASS R47 Declining the dialog records nothing, and the answer says nothing was sent
+PASS R47 Confirming records the request; the receipt in the chat matches the page — FC-BTHJ / FC-BTHJ: Benefits Enrollment Help, Morning (9:00–12:00), for Lan (•••• 99). Reco
+PASS I4 Neighbor Exchange → Commons Desk: card first, then the exact network ran here
+PASS I4 Neighbor Exchange: the answer includes the desk's services and its link — Fernhill Commons Desk (asked after your OK):
+Services for Tue, Dec 8, 2026 (today):
+
+Community Meal at St. Brigid's Hall: open 17:00–18:30, 40 Chapel Lane. phon
+PASS EXT The desk's shared read ran through its bridge on its own origin — ok
+PASS I6 No allow rule: no private field reached the desk — {}
+PASS EXT http://127.0.0.1:8080: the bridge page refuses to act when opened directly — Open this page through an agent action.
+PASS EXT http://localhost:8081: the bridge page refuses to act when opened directly — Open this page through an agent action.
+PASS A11Y http://127.0.0.1:8080: landmarks, one h1, labelled controls, named buttons — {"h1":1,"lang":"en","main":true,"skip":true,"unlabeled":[],"unnamedButtons":[]}
+PASS A11Y http://localhost:8081: landmarks, one h1, labelled controls, named buttons — {"h1":1,"lang":"en","main":true,"skip":true,"unlabeled":[],"unnamedButtons":[]}
+PASS I2 BYOK: the visitor-selected router is active — http://127.0.0.1:8791/v1 mock=false
+PASS I5 BYOK: both the desk's and the partner's model calls went to the visitor's router — 2 caller, 2 partner calls
+PASS I5 BYOK: every router call carried the visitor's key; none carried it in the body
+PASS I5 BYOK: the partner ran on the visitor's model, not its own — visitor/test-model
+PASS I5 BYOK: every model call came from the visitor's page (Origin http://127.0.0.1:8080) — http://127.0.0.1:8080
+PASS I5 BYOK: the partner's origin got no Authorization header and no key cookie — 33 partner requests
+PASS I6 BYOK: no private value or the runtime's private token appeared in any model request
+PASS I4 BYOK: the partner's answer returned through the caller's tool-result path — CALLER_FINAL: {"cruse":1,"text":"PARTNER_FINAL: {\"action\":\"http://localhost:8081/fernhill_neighbor_exchange#find_volunteer_help\",\"requestId\":\"eb0fb029-1eeb-4e1a-944b-320a600fc0d1:0\",\"status\"
+PASS R35 BYOK: the key is in neither the trace nor the activity log
+PASS I7 BYOK: after a decline nothing reaches the partner and the answer says it declined — CALLER_FINAL: The user declined to contact localhost:8081. Proceed without it and note that to the user.
+PASS I7 Browser (BYOK): a second call to the same partner in one message is skipped, visibly, without a second card — CALLER_FINAL: Skipped Fernhill Neighbor Exchange: that network was already consulted for this query. Continue with available results and do 
+PASS R35 BYOK: the key never appears in the partner's server log
+PASS R38 BYOK: 'Delete setup' removes the stored key

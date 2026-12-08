@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "kind": "fernhill-commons/agent-directory",
+  "updated": "2026-12-08",
+  "about": "A small, hand-curated discovery index of open agentic websites that help residents. Each entry gives the site's page and its network URL (the folder that holds its agent-manifest.json, then the network name, per MVP spec section 3.2). callable_from_here is true only for networks this site's assistant may ask, after the visitor agrees on a consent card; the others are listed for people to visit. No central registry is needed: any agent can read this file.",
+  "sites": [
+    {
+      "name": "Fernhill Neighbor Exchange",
+      "page": "http://localhost:8081/",
+      "network_url": "http://localhost:8081/fernhill_neighbor_exchange",
+      "offers": "Volunteer neighbors in Fernhill: rides to appointments, grocery runs, phone and tech help at home, translation and help filling in forms. Demo data.",
+      "callable_from_here": true
+    },
+    {
+      "name": "Second Helping",
+      "page": "https://second-helping-delta.vercel.app/",
+      "network_url": "https://second-helping-delta.vercel.app/second_helping",
+      "offers": "Gets surplus food from local shops to food banks, shelters and community fridges. Listed in the public Agentic Websites list on 2026-12-08.",
+      "callable_from_here": false
+    },
+    {
+      "name": "Harborlight Repair Café",
+      "page": "https://repaircafe.pages.dev/",
+      "network_url": "https://repaircafe.pages.dev/repaircafe",
+      "offers": "A volunteer repair café: what each bench fixes and the next session dates. Listed in the public Agentic Websites list on 2026-12-08.",
+      "callable_from_here": false
+    },
+    {
+      "name": "Recalled?",
+      "page": "https://chen931222.github.io/recalled/",
+      "network_url": "https://chen931222.github.io/recalled/recall_check",
+      "offers": "Checks second-hand baby gear against public recall notices. Listed in the public Agentic Websites list on 2026-12-08.",
+      "callable_from_here": false
+    }
+  ]
+}

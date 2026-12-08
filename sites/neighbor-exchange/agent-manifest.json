@@ -1,0 +1,86 @@
+{
+  "brand": "Fernhill Neighbor Exchange Assistant",
+  "networks": [
+    {
+      "name": "fernhill_neighbor_exchange",
+      "front_man": "neighbor_exchange_assistant",
+      "hocon": "./fernhill_neighbor_exchange.network.json",
+      "description": "Find volunteer neighbors for rides, grocery runs, tech help, translation, forms and friendly visits, and request a match. Demo data for a fictional town.",
+      "tags": [
+        "agentified-website",
+        "civic",
+        "social-good",
+        "volunteering"
+      ],
+      "sample_queries": [
+        "Who can drive me to a clinic on Monday? I use a wheelchair.",
+        "I need someone who speaks Vietnamese to help at an appointment on Wednesday.",
+        "Can a volunteer pick up groceries for me in Hilltop on Saturday?",
+        "Please request Rosa's ride for Tuesday. I'm Ana, 555-0123.",
+        "Where can I get free food this week?",
+        "Can a volunteer lend me money or tell me which medicine to take?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://localhost:8081/rule-router/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "The default router is this site's rule-based router (sw.js + rule-model.js), served inside the visitor's browser by a service worker: no AI, no key, nothing sent. With a key, the runtime moves to byok_router or the router the visitor picks."
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fernhill_neighbor_exchange",
+    "front_man": "neighbor_exchange_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4b3f8f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fernhill_neighbor_exchange",
+        "front_man": "neighbor_exchange_assistant",
+        "aliases": [
+          "fernhill_neighbor_exchange",
+          "neighbor_exchange_assistant"
+        ],
+        "url": "fernhill_neighbor_exchange"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_volunteer_help",
+      "get_exchange_info",
+      "request_match"
+    ]
+  }
+}
