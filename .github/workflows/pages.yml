@@ -19,6 +19,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read # org repos default to read-only workflow permissions; deploy-pages needs this to find the artifact
 
 concurrency:
   group: pages
